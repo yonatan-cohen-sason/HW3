@@ -77,8 +77,23 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int n = this.polynomial_arr.length;
+		int m = polynomial.polynomial_arr.length;
+		Polynomial bigger;
+		if (n>=m){
+			bigger = this;
+		} else{
+			bigger = polynomial;
+		}
+		double [] add = new double [bigger.polynomial_arr.length];
+		for (int i = 0; i<Math.min(n,m) ; i++){
+			add[i] = this.polynomial_arr[i] + polynomial.polynomial_arr[i];
+		} 
+		for (int i = Math.min(m,n); i<bigger.polynomial_arr.length;i++){
+			add[i] = bigger.polynomial_arr[i];
+		}
+		Polynomial add_polynomial = new Polynomial(add);
+		return add_polynomial;
 	}
 
 	/*
@@ -87,8 +102,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double [] multiply = new double [this.polynomial_arr.length];
+		for (int i = 0; i<this.polynomial_arr.length ; i++){
+			multiply[i] = this.polynomial_arr[i]*a;
+		} 
+		Polynomial multiply_polynomial = new Polynomial(multiply);
+		return multiply_polynomial;
 	}
 
 	/*
