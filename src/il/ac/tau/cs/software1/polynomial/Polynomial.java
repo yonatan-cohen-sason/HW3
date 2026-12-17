@@ -130,8 +130,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (this.polynomial_arr.length == 1){
+			return new Polynomial();
+		}
+		double [] derivative = new double [this.polynomial_arr.length -1];
+		for(int i = 1; i<this.polynomial_arr.length;i++){
+			derivative[i-1] = this.polynomial_arr[i]*i;
+		}
+		Polynomial polynomial_derivative = new Polynomial(derivative);
+		return polynomial_derivative;
 	}
 
 	/*
