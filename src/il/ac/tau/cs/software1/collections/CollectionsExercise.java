@@ -4,6 +4,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.ArrayList;
 
 public class CollectionsExercise {
 
@@ -44,7 +48,29 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> result_lst = new ArrayList<>(lst);
+		Collections.sort(result_lst, new comparator_weird_sort(p));
+		return result_lst;
+	}
+
+
+}
+
+class comparator_weird_sort implements Comparator<Integer>{
+	private int p;
+	public comparator_weird_sort(int p) {
+		this.p = p;
+	}
+
+	public int compare(Integer a, Integer b){
+		if (Math.cos(a%p) > Math.cos(b%p)) {
+			return 1;
+		}
+		else if (Math.cos(a%p) < Math.cos(b%p)) {
+			return -1;
+		}
+		else {
+			return 0;
+		}
 	}
 }
